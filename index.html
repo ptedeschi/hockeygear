@@ -25,7 +25,9 @@
   h1 { margin: 0; font-size: clamp(2.4rem, 6.2vw, 4.4rem); line-height: 1.02; letter-spacing: -.03em; font-weight: 800; }
   h1 em { font-style: normal; color: var(--green); }
   .lead { margin: 1.4rem 0 0; font-size: clamp(1.1rem, 2.2vw, 1.35rem); color: #cbd8ee; max-width: 32rem; }
-  .cta { display: inline-flex; align-items: center; gap: .6rem; margin-top: 2rem; padding: 1rem 1.6rem; border-radius: 999px; background: var(--green); color: var(--navy); font-weight: 800; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(69, 224, 160, .35); }
+  .stores { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+  .final .stores { justify-content: center; }
+  .cta { display: inline-flex; align-items: center; gap: .6rem; padding: 1rem 1.6rem; border-radius: 999px; background: var(--green); color: var(--navy); font-weight: 800; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(69, 224, 160, .35); }
   .tags { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
   .tags li { padding: .35rem .8rem; border-radius: 999px; background: rgba(255, 255, 255, .1); font-size: .9rem; font-weight: 600; }
   .phones { position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 34rem; }
@@ -71,7 +73,7 @@
 
   @media (max-width: 52rem) {
     .hero-grid { grid-template-columns: 1fr; padding-top: 2rem; text-align: center; }
-    .lead, .tags { margin-inline: auto; justify-content: center; }
+    .lead, .tags, .stores { margin-inline: auto; justify-content: center; }
     .hero-grid > div:first-child { padding-bottom: 0; }
     .phones { min-height: 0; padding: 1rem 0 0; }
     .phones .a { transform: rotate(-4deg) translateY(.5rem); }
@@ -88,7 +90,7 @@
       <div>
         <h1>Never guess when the skates need <em>sharpening.</em></h1>
         <p class="lead">One tap after every game and practice. Hockey Gear counts the ice times and tells you when it's time, so you don't have to remember.</p>
-        <span class="cta">Coming soon to Google Play</span>
+        <div class="stores"><span class="cta">Coming soon to Google Play</span><span class="cta">Coming soon to the App Store</span></div>
         <ul class="tags"><li>Works offline</li><li>No account</li><li>No ads</li></ul>
       </div>
       <div class="phones" aria-hidden="true">
@@ -140,8 +142,8 @@
 
   <section class="wrap final">
     <h2>Spend the time on the ice, not on remembering.</h2>
-    <p class="sub" style="margin-inline:auto">Hockey Gear is coming soon to Google Play.</p>
-    <span class="cta">Coming soon to Google Play</span>
+    <p class="sub" style="margin-inline:auto">Hockey Gear is coming soon to Google Play and the App Store.</p>
+    <div class="stores"><span class="cta">Coming soon to Google Play</span><span class="cta">Coming soon to the App Store</span></div>
   </section>
 </main>
 
