@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hockey Gear: never guess when the skates need sharpening</title>
+<meta name="description" content="Count ice times with one tap, log every sharpening and keep your kid's hockey gear in one place. Works offline, no account." />
+<meta name="theme-color" content="#0d1f3f" />
+<link rel="icon" href="img/icon.png" />
+<style>
+  :root { --ink: #0f1d33; --muted: #5a6b85; --navy: #0d1f3f; --blue: #19386d; --sky: #2f6bff; --green: #45e0a0; --bg: #f3f6fb; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; line-height: 1.55; color: var(--ink); background: var(--bg); }
+  .wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.5rem; }
+  a { color: inherit; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(120% 90% at 85% 10%, #2a58b0 0%, var(--blue) 35%, var(--navy) 80%); }
+  .hero::before { content: ""; position: absolute; width: 52rem; height: 52rem; right: -14rem; top: -10rem; border: 3px solid rgba(255, 255, 255, .08); border-radius: 50%; }
+  .hero::after { content: ""; position: absolute; width: 30rem; height: 30rem; left: -12rem; bottom: -14rem; border: 3px solid rgba(255, 90, 90, .18); border-radius: 50%; }
+  .nav { position: relative; z-index: 1; display: flex; align-items: center; gap: .7rem; padding-top: 1.5rem; font-weight: 700; font-size: 1.1rem; }
+  .nav img { width: 40px; height: 40px; border-radius: 10px; }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: 2rem; align-items: center; padding: 3rem 0 0; }
+  h1 { margin: 0; font-size: clamp(2.4rem, 6.2vw, 4.4rem); line-height: 1.02; letter-spacing: -.03em; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--green); }
+  .lead { margin: 1.4rem 0 0; font-size: clamp(1.1rem, 2.2vw, 1.35rem); color: #cbd8ee; max-width: 32rem; }
+  .cta { display: inline-flex; align-items: center; gap: .6rem; margin-top: 2rem; padding: 1rem 1.6rem; border-radius: 999px; background: var(--green); color: var(--navy); font-weight: 800; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(69, 224, 160, .35); }
+  .tags { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+  .tags li { padding: .35rem .8rem; border-radius: 999px; background: rgba(255, 255, 255, .1); font-size: .9rem; font-weight: 600; }
+  .phones { position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 34rem; }
+  .phone { border: 10px solid #07111f; border-radius: 38px; background: #07111f; overflow: hidden; box-shadow: 0 30px 70px rgba(0, 0, 0, .5), 0 0 0 2px rgba(255, 255, 255, .1); }
+  .phone img { display: block; width: 100%; height: auto; }
+  .phones .phone { width: min(15.5rem, 46vw); }
+  .phones .a { transform: rotate(-5deg) translateY(1.5rem); z-index: 1; }
+  .phones .b { transform: rotate(5deg) translate(-1.2rem, 4rem); }
+  .hero-grid > div:first-child { padding-bottom: 3rem; }
+
+  /* Sections */
+  section.wrap { padding-top: 4.5rem; padding-bottom: 0; }
+  section.final { padding-bottom: 4rem; }
+  .kicker { margin: 0; color: var(--sky); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
+  h2 { margin: .4rem 0 0; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -.02em; }
+  .sub { margin: .8rem 0 0; color: var(--muted); font-size: 1.1rem; max-width: 38rem; }
+  .steps { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: 2.2rem; }
+  .step { position: relative; padding: 1.6rem 1.5rem; border-radius: 22px; background: #fff; box-shadow: 0 2px 12px rgba(15, 29, 51, .07); }
+  .step .n { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--navy); color: var(--green); font-weight: 800; font-size: 1.2rem; }
+  .step h3 { margin: 1rem 0 .3rem; font-size: 1.2rem; }
+  .step p { margin: 0; color: var(--muted); }
+
+  .features { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); margin-top: 2.2rem; }
+  .feature { display: flex; gap: 1rem; padding: 1.4rem; border-radius: 22px; background: #fff; box-shadow: 0 2px 12px rgba(15, 29, 51, .07); }
+  .ico { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; background: #e4ecff; color: var(--sky); }
+  .ico svg { width: 1.6rem; height: 1.6rem; }
+  .feature b { display: block; margin-bottom: .15rem; }
+  .feature span { color: var(--muted); }
+
+  .band { margin-top: 4.5rem; padding: 4.5rem 0; color: #fff; background: linear-gradient(160deg, var(--blue), var(--navy)); }
+  .band .kicker { color: var(--green); }
+  .band .sub { color: #c4d2ea; }
+  .shots { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin-top: 2.6rem; }
+  .shots figure { margin: 0; text-align: center; }
+  .shots .phone { width: 100%; max-width: 15rem; margin: 0 auto; }
+  .shots figcaption { margin-top: 1rem; font-weight: 700; color: #e4ecfb; }
+
+  .final { text-align: center; }
+  .final h2 { max-width: 34rem; margin-inline: auto; }
+  .final .cta { background: var(--navy); color: var(--green); box-shadow: 0 10px 30px rgba(13, 31, 63, .3); }
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; text-align: center; }
+  footer a { color: var(--blue); }
+
+  @media (max-width: 52rem) {
+    .hero-grid { grid-template-columns: 1fr; padding-top: 2rem; text-align: center; }
+    .lead, .tags { margin-inline: auto; justify-content: center; }
+    .hero-grid > div:first-child { padding-bottom: 0; }
+    .phones { min-height: 0; padding: 1rem 0 0; }
+    .phones .a { transform: rotate(-4deg) translateY(.5rem); }
+    .phones .b { transform: rotate(4deg) translate(-.6rem, 1.5rem); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="nav"><img src="img/icon.png" alt="" />Hockey Gear</div>
+    <div class="hero-grid">
+      <div>
+        <h1>Never guess when the skates need <em>sharpening.</em></h1>
+        <p class="lead">One tap after every game and practice. Hockey Gear counts the ice times and tells you when it's time, so you don't have to remember.</p>
+        <span class="cta">Coming soon to Google Play</span>
+        <ul class="tags"><li>Works offline</li><li>No account</li><li>No ads</li></ul>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone a"><img src="img/bag.png" alt="" /></div>
+        <div class="phone b"><img src="img/ice-time.png" alt="" /></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>Three steps, ten seconds</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Tap after the ice</h3><p>Game, practice, free skate or shooting pad. One tap each.</p></div>
+      <div class="step"><div class="n">2</div><h3>Watch the counter</h3><p>See how many ice times are left before the next sharpening.</p></div>
+      <div class="step"><div class="n">3</div><h3>Sharpen when it says so</h3><p>Log where, which hollow and how the edge felt. The count starts over.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="kicker">Made for hockey families</p>
+    <h2>More than a sharpening counter</h2>
+    <p class="sub">The whole bag, for every player in the house.</p>
+    <div class="features">
+      <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v4l-2 2v12H9V9L7 7z"/></svg></div><div><b>Every piece of gear</b><span>Size, photo, price, receipt and history, for skates, helmet, pads and more.</span></div></div>
+      <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 .2 6 1.6 6 5.5"/></svg></div><div><b>Every player</b><span>Brothers and sisters each get their own bag. Hand gear down when it's outgrown.</span></div></div>
+      <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><div><b>Spare skates</b><span>Keep a second pair in the bag, each with its own count.</span></div></div>
+      <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg></div><div><b>Reminders, if you want them</b><span>A nudge when the skates are due. Off until you say yes.</span></div></div>
+      <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><div><b>Private by design</b><span>Everything stays on your phone. No account, no tracking.</span></div></div>
+      <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></div><div><b>Calm and simple</b><span>Tap, don't type. Built to be used in the rink parking lot.</span></div></div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap">
+      <p class="kicker">Take a look</p>
+      <h2>Clear at a glance</h2>
+      <p class="sub">Big, clear and easy to tap, even with cold hands.</p>
+      <div class="shots">
+        <figure><div class="phone"><img src="img/bag.png" alt="The main screen with ice times left before sharpening" loading="lazy" /></div><figcaption>Ice times left</figcaption></figure>
+        <figure><div class="phone"><img src="img/ice-time.png" alt="Choosing what kind of ice time to count" loading="lazy" /></div><figcaption>One tap per ice time</figcaption></figure>
+        <figure><div class="phone"><img src="img/sharpening.png" alt="Logging a sharpening with shop and hollow" loading="lazy" /></div><figcaption>Every sharpening logged</figcaption></figure>
+        <figure><div class="phone"><img src="img/gear.png" alt="One pair of skates with its history and details" loading="lazy" /></div><figcaption>Each pair's story</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap final">
+    <h2>Spend the time on the ice, not on remembering.</h2>
+    <p class="sub" style="margin-inline:auto">Hockey Gear is coming soon to Google Play.</p>
+    <span class="cta">Coming soon to Google Play</span>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="privacy/">Privacy policy</a> · <a href="mailto:hockeygear@tedeschi.com.br">hockeygear@tedeschi.com.br</a></p>
+    <p>Hockey Gear is independent. It is not affiliated with or endorsed by Hockey Canada or any gear maker. General advice only: check your league's rules and ask a fitter when unsure.</p>
+  </div>
+</footer>
+</body>
+</html>
